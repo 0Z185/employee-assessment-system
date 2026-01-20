@@ -1,0 +1,33 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model JobFamily {
+  id          String @id @default(uuid())
+  name        String @unique
+  description String?
+  roles       Role[]
+}
+
+model Role {
+  id           String @id @default(uuid())
+  jobFamilyId  String
+  name         String
+  description  String?
+  jobFamily    JobFamily @relation(fields: [jobFamilyId], references: [id])
+  roleLevels   RoleLevel[]
+}
+
+model RoleLevel {
+  id          String @id @default(uuid())
+  roleId      String
+  levelName   String
+  levelOrder  Int
+  description String?
+  role        Role @relation(fields: [roleId], references: [id])
+}
